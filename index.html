@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Crisis Tools</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 600px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .file-box {
+            background: #f8f9fa;
+            border: 2px dashed #4CAF50;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .file-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2E7D32;
+            margin: 10px 0;
+        }
+        
+        .file-size {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #FF5722 0%, #F44336 100%);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            margin: 30px 0;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(244, 67, 54, 0.3);
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(244, 67, 54, 0.4);
+        }
+        
+        .download-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .download-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .warning-box {
+            background: #FFF3E0;
+            border-left: 5px solid #FF9800;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-box h3 {
+            color: #E65100;
+            margin-bottom: 10px;
+        }
+        
+        .instructions {
+            background: #E3F2FD;
+            border-left: 5px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .instructions h3 {
+            color: #1565C0;
+            margin-bottom: 10px;
+        }
+        
+        .steps {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .steps li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .steps li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .status.success {
+            background: #E8F5E9;
+            color: #2E7D32;
+            border: 2px solid #4CAF50;
+            display: none;
+        }
+        
+        .status.error {
+            background: #FFEBEE;
+            color: #D32F2F;
+            border: 2px solid #F44336;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #4CAF50;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Crisis Tools</h1>
+            <p>Professional System Optimization Tool</p>
+        </div>
+        
+        <div class="content">
+            <!-- File Info Box -->
+            <div class="file-box">
+                <div style="font-size: 48px; color: #4CAF50;">📦</div>
+                <div class="file-name">crisistools.exe</div>
+                <div class="file-size">Version 2.4.1 | 18.5 MB</div>
+            </div>
+            
+            <!-- Status Message -->
+            <div id="statusMessage" class="status error">
+                THIS TOOL IS MADE TO BOOST YOUR PC/LAPTOP 
+            </div>
+            
+            <!-- Success Message -->
+            <div id="successMessage" class="status success">
+                ✅ Download started successfully!
+            </div>
+            
+            <!-- Loading Animation -->
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Starting download...</p>
+            </div>
+            
+            <!-- Download Button -->
+            <button id="downloadBtn" class="download-btn">
+                ⬇ DOWNLOAD NOW
+            </button>
+            
+            <!-- Warning Box -->
+            <div class="warning-box">
+                <h3>⚠️ IMPORTANT SECURITY NOTICE</h3>
+                <p>This is an executable (.exe) file. Your antivirus may show a warning. cause this tool is gonna make some changes in your windows iso file to boost your pc.</p>
+                <ul style="margin-top: 10px; padding-left: 20px;">
+                    <li>Click "More info" when warning appears</li>
+                    <li>Select "Run anyway" to continue</li>
+                    <li>You may need to disable antivirus temporarily</li>
+                </ul>
+            </div>
+            
+            <!-- Instructions -->
+            <div class="instructions">
+                <h3>📋 QUICK SETUP GUIDE</h3>
+                <ol class="steps">
+                    <li><strong>Step 1:</strong> Click the red button above to download the booster tools</li>
+                    <li><strong>Step 2:</strong> Save the file to your Desktop or Downloads folder</li>
+                    <li><strong>Step 3:</strong> Double-click crisistools.exe to run the installer</li>
+                    <li><strong>Step 4:</strong> Follow the on-screen installation instructions</li>
+                    <li><strong>Step 5:</strong> Launch Crisis Tools from Start Menu</li>
+                </ol>
+            </div>
+            
+            <!-- Troubleshooting -->
+            <div class="warning-box" style="background: #E8EAF6; border-left-color: #3F51B5;">
+                <h3>🔧 TROUBLESHOOTING</h3>
+                <p>If download doesn't work:</p>
+                <ol style="margin-top: 10px; padding-left: 20px;">
+                    <li>Right-click the button and select "Save link as..."</li>
+                    <li>Make sure both files are in same folder:
+                        <br><code>index.html</code> and <code>crisistools.exe</code>
+                    </li>
+                    <li>Disable browser pop-up blocker temporarily</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="footer">
+            © 2024 Crisis Tools | All rights reserved
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const downloadBtn = document.getElementById('downloadBtn');
+            const statusMessage = document.getElementById('statusMessage');
+            const successMessage = document.getElementById('successMessage');
+            const loadingElement = document.getElementById('loading');
+            
+            // File configuration - CHANGED TO crisistools.exe
+            const fileName = 'crisistools.exe';
+            
+            // Function to force download
+            function forceDownload() {
+                // Show loading
+                loadingElement.style.display = 'block';
+                downloadBtn.disabled = true;
+                downloadBtn.innerHTML = 'DOWNLOADING...';
+                
+                // Create download link
+                const link = document.createElement('a');
+                link.href = fileName;
+                link.download = fileName;
+                
+                // Add to page and click
+                document.body.appendChild(link);
+                
+                try {
+                    link.click();
+                    // Success
+                    loadingElement.style.display = 'none';
+                    successMessage.style.display = 'block';
+                    statusMessage.style.display = 'none';
+                    
+                    downloadBtn.innerHTML = '✅ DOWNLOAD COMPLETE';
+                    
+                    // Reset button after 3 seconds
+                    setTimeout(() => {
+                        downloadBtn.innerHTML = '⬇ DOWNLOAD AGAIN';
+                        downloadBtn.disabled = false;
+                        successMessage.style.display = 'none';
+                    }, 3000);
+                    
+                } catch (error) {
+                    // Error handling
+                    loadingElement.style.display = 'none';
+                    statusMessage.innerHTML = '❌ Download failed! Right-click button and "Save link as..."';
+                    statusMessage.style.display = 'block';
+                    downloadBtn.innerHTML = '⚠️ TRY AGAIN';
+                    downloadBtn.disabled = false;
+                } finally {
+                    // Clean up
+                    document.body.removeChild(link);
+                }
+            }
+            
+            // Set up download button
+            downloadBtn.addEventListener('click', forceDownload);
+            
+            // Also allow right-click context menu
+            downloadBtn.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                alert('Right-click and select "Save link as" to download the file manually.');
+            });
+            
+            // Check if file exists on server (for online hosting)
+            // This part is commented because you're running locally
+            /*
+            fetch(fileName, { method: 'HEAD' })
+                .then(response => {
+                    if (response.ok) {
+                        statusMessage.innerHTML = '✅ File ready for download';
+                        statusMessage.className = 'status success';
+                    }
+                })
+                .catch(() => {
+                    // File not found online, but local download might still work
+                });
+            */
+        });
+    </script>
+</body>
+</html>
